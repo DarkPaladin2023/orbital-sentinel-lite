@@ -1,0 +1,36 @@
+<%- include("partials/header") %>
+
+<section class="panel about-panel">
+  <p class="eyebrow">SYSTEM OVERVIEW</p>
+
+  <!-- Added the Mission Patch here! -->
+  <img src="/images/os-team-patch.png" alt="Orbital Sentinel Team Patch" class="team-patch-image">
+
+  <h2>About this app</h2>
+
+  <p>
+    Orbital Sentinel Lite is a lightweight geospatial briefing app built with
+    Node.js, Express, and EJS. The user enters a location name, the server
+    requests live location and weather data, and the app displays the result on
+    a satellite imagery map with a telemetry panel.
+  </p>
+
+  <div class="about-grid">
+    <div class="stat-card">
+      <span class="stat-label">Node Package</span>
+      <span class="stat-value">country-list</span>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Web API</span>
+      <span class="stat-value">Open-Meteo</span>
+    </div>
+
+    <div class="stat-card wide">
+      <span class="stat-label">Map Layer</span>
+      <span class="stat-value">Leaflet + Esri World Imagery</span>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,23 @@
+<%- include("partials/header") %>
+
+<section class="panel search-panel">
+  <p class="eyebrow">LOCATION QUERY</p>
+  <h2>Generate a briefing</h2>
+  <p class="support-text">
+    Example: Monterey, Tokyo, Washington, London, or Cape Canaveral.
+  </p>
+
+  <form action="/report" method="GET" class="search-form">
+    <label for="place">Target location</label>
+    <input
+      type="text"
+      id="place"
+      name="place"
+      placeholder="Enter a city or location"
+      required
+    />
+    <button type="submit" class="btn btn-primary">Generate Report</button>
+  </form>
+</section>
+
+<%- include("partials/footer") %>

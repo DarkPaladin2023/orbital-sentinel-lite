@@ -1,0 +1,209 @@
+/* --- GLOBAL VARIABLES & RESET --- */
+:root {
+  --background-color: #0b1319;
+  --text-main: #e0e0e0;
+  --text-muted: #88929b;
+  --accent-color: #7cf7d4;
+  --panel-bg: #15222b;
+  --border-color: #2a3f50;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Courier New', Courier, monospace; /* Gives a console/terminal feel */
+  background-color: var(--background-color);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* --- HEADER & NAVIGATION --- */
+.topbar {
+  background-color: var(--panel-bg);
+  border-bottom: 2px solid var(--border-color);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--accent-color);
+}
+
+.brand p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.navigation-menu a {
+  color: var(--text-main);
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: bold;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.navigation-menu a:hover {
+  color: var(--accent-color);
+}
+
+/* --- MAIN PAGE CONTAINERS --- */
+.page-shell {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.panel {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 4px;
+}
+
+/* --- TEXT & TYPOGRAPHY --- */
+.eyebrow {
+  color: var(--accent-color);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.team-patch-image {
+  max-width: 150px;
+  display: block;
+  margin: 20px 0;
+  border: 2px solid var(--border-color);
+}
+
+/* --- FORMS & BUTTONS --- */
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.search-form input {
+  padding: 12px;
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  color: white;
+  font-size: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:hover {
+  background-color: white;
+}
+
+/* --- DATA GRID & MAP --- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.stat-card {
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+}
+
+#map {
+  height: 400px;
+  width: 100%;
+  border: 2px solid var(--border-color);
+  margin-top: 15px;
+}
+
+/* --- FOOTER --- */
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  margin-top: 50px;
+}
+
+/* --- BRAND SIGNATURE --- */* {
+    box-sizing: border-box;
+}
+.signature-horsey {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    line-height: 1;
+    color: #f7fbff;
+    border-radius: 50%;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.05)
+    );
+    border: 1px solid rgba(140, 220, 255, 0.35);
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 0 12px rgba(90, 200, 255, 0.35),
+        0 0 28px rgba(50, 170, 255, 0.18),
+        inset 0 0 18px rgba(255, 255, 255, 0.08);
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.9),
+        0 0 18px rgba(120, 220, 255, 0.85),
+        0 0 32px rgba(0, 180, 255, 0.55);
+}
+
+.signature-horsey::before {
+    content: "";
+    position: absolute;
+    inset: -10px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(120, 220, 255, 0.22) 0%,
+        rgba(120, 220, 255, 0.08) 45%,
+        rgba(120, 220, 255, 0) 75%
+    );
+    z-index: -1;
+    filter: blur(10px);
+}

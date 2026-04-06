@@ -1,0 +1,111 @@
+<%- include("partials/header") %>
+
+<section class="panel report-header">
+  <p class="eyebrow">GEOSPATIAL BRIEFING</p>
+  <h2>Orbital Sentinel Report</h2>
+  <p class="support-text">Satellite-style operational view for the selected location.</p>
+</section>
+
+<% if (error) { %>
+  <section class="panel error-panel">
+    <h3>Request Error</h3>
+    <p><%= error %></p>
+    <a class="btn btn-secondary" href="/search">Back to Search</a>
+  </section>
+<% } %>
+
+<% if (report) { %>
+  <section class="dashboard">
+    <section class="panel telemetry-panel">
+      <p class="eyebrow">LIVE TELEMETRY</p>
+      <h3><%= report.name %></h3>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Country</span>
+          <span class="stat-value"><%= report.country %></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Region</span>
+          <span class="stat-value"><%= report.admin1 %></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Latitude</span>
+          <span class="stat-value"><%= report.latitude %></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Longitude</span>
+          <span class="stat-value"><%= report.longitude %></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Local Time</span>
+          <span class="stat-value"><%= report.localTime %></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Timezone</span>
+          <span class="stat-value"><%= report.timezone %></span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Temperature</span>
+          <span class="stat-value"><%= report.temperature %> °C</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Wind Speed</span>
+          <span class="stat-value"><%= report.windSpeed %> km/h</span>
+        </div>
+
+        <div class="stat-card wide">
+          <span class="stat-label">Conditions</span>
+          <span class="stat-value"><%= report.weatherText %></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel map-panel">
+      <p class="eyebrow">SATELLITE VIEW</p>
+      <div id="map"></div>
+    </section>
+  </section>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+<script>
+    // Changed to standard EJS output to keep VS Code's linter happy!
+    const latitude = <%= report.rawLatitude %>;
+    const longitude = <%= report.rawLongitude %>;
+    const placeName = "<%= report.name %>";
+    const countryName = "<%= report.country %>";
+
+    const map = L.map("map").setView([latitude, longitude], 8);
+
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        attribution:
+          "&copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+      }
+    ).addTo(map);
+
+    const marker = L.circleMarker([latitude, longitude], {
+      radius: 9,
+      color: "#7cf7d4",
+      fillColor: "#7cf7d4",
+      fillOpacity: 0.75
+    }).addTo(map);
+
+    marker.bindPopup(`<strong>${placeName}</strong><br>${countryName}`).openPopup();
+  </script>
+<% } %>
+
+<%- include("partials/footer") %>
